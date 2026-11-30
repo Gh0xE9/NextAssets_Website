@@ -14,6 +14,8 @@ The source is published at [GitHub.com/Gh0xE9/NextAssets](https://github.com/Gh0
 - Schedule rescans, track new ports, title changes, and assets going offline or coming back, and push those events to DingTalk, Feishu, WeCom or a webhook.
 - Export a project or a task as Excel or PDF.
 - Import EC2 instances and Elastic IPs from AWS as a read-only asset source.
+- Dispatch scanner nodes in your own Tencent Cloud account, and use frp when the platform has no public ingress so remote nodes can reach NATS.
+- Optionally keep a min/max pool of cloud scanners with an auto-scaling policy (off by default). New nodes resume interrupted tasks from their checkpoint.
 
 ## What it is not
 
@@ -33,11 +35,13 @@ Work is organized as **project → task → asset**. The platform is a Go backen
 
 The UI is available in Chinese and English. It follows the browser language by default and can be switched in the header or on the sign-in page. Backend, scanner and startup logs are in English. Exported reports follow the UI language; the notification language is set under System Settings → Notifications.
 
-The Lite deployment builds images from source and starts PostgreSQL, Redis, NATS and the platform with `docker compose`. Scanner nodes are created in the UI. See [Lite self-hosted deploy](/en/guide/deploy).
+The Lite deployment builds images from source and starts PostgreSQL, Redis, NATS and the platform with `docker compose`. You still prepare `.env` from `.env.example`; automatic generation is a planned follow-up. See [Lite self-hosted deploy](/en/guide/deploy). Cloud nodes, frp and auto-scaling have their own guides.
 
 ## About the screenshots
 
-Every product screenshot on this site comes from a local demo: scan targets are test services started on the same machine, and AWS screenshots use a local moto mock endpoint, not a real cloud account. Passwords, tokens and keys in the screenshots are redacted.
+Most walkthrough screenshots come from an authorized mapping on 30 November 2026: two Tencent Cloud 2C2G nodes scanned the team’s own domain `gh0xe9.top`, and results returned to the platform over NATS. Credentials and tokens are redacted.
+
+Some settings and change-monitoring shots still come from a local demo. AWS sync shots use a local moto mock, not a real cloud account. The surrounding text says which is which.
 
 ## Use boundary
 

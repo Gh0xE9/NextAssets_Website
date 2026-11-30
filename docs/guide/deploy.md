@@ -4,6 +4,8 @@
 
 请只扫描你拥有或已获授权的目标。下文中的演示目标是 compose 网络里临时启动的本机容器。
 
+当前版本仍需从 `.env.example` 准备 `.env` 并填好必要密钥，然后执行 `docker compose up`。自动生成 `.env` 是后续计划，尚未包含在本版本中。若要把扫描器开到云主机，或平台位于 NAT 之后，请接着阅读 [云节点下发](/guide/cloud) 与 [远程节点与 frp](/guide/frp)。
+
 ## 0. 环境要求
 
 - 一台已安装 Docker 与 Compose v2 插件的 Linux 主机（`docker compose version` 能打印版本），以及 `git`、`openssl`。

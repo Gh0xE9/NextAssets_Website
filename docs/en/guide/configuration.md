@@ -40,11 +40,11 @@ Configure DingTalk, Feishu, WeCom and a generic webhook, choose the notification
 
 ### Scanner nodes
 
-Set the NATS connect address used by remote nodes (`platform.public_nats_url`) and related scanner-image settings.
+Set the NATS connect address used by remote nodes (`platform.public_nats_url`) and the scanner image download URL (`scanner.image_url`). Cloud hosts download that archive and load it after boot. If the platform has no public ingress, the connect address usually points at the port published by frp; see [Remote nodes and frp](/en/guide/frp).
 
 ### Cloud nodes
 
-Credentials for optional elastic compute used to launch scanner nodes are entered here. They are write-only and encrypted at rest when a master key is set.
+Tencent Cloud and similar accounts are saved here. Secrets are write-only and encrypted at rest when a master key is set. Dispatch, host selection and termination are described in [Cloud node dispatch](/en/guide/cloud). Keeping a pool automatically is described in [Auto-scaling policy](/en/guide/autoscale); that feature is off by default.
 
 ### AWS
 

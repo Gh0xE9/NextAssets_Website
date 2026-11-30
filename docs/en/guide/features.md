@@ -42,8 +42,19 @@ The platform uses the official AWS SDK for Go v2 and only calls the read-only AP
 
 The frontend is available in Chinese and English. It follows the browser language by default and can be switched on the sign-in page or in the header after sign-in. Backend, scanner and startup logs are in English.
 
+
+## Cloud nodes, frp and auto-scaling
+
+Save a Tencent Cloud account and a scanner image download URL in System Settings, then dispatch hosts from Nodes → Cloud nodes using the live sellable rules. Nodes install and register themselves after boot. If the platform has no public ingress, use frp to publish NATS. See [Cloud node dispatch](/en/guide/cloud) and [Remote nodes and frp](/en/guide/frp).
+
+The auto-scaling policy is off by default. When enabled, it keeps a min/max pool of cloud scanners, and new nodes resume interrupted tasks from their checkpoint. See [Auto-scaling policy](/en/guide/autoscale).
+
+## Asset lists and batch operations
+
+Asset Center uses compact rows, a column picker, and per-asset counts for sensitive findings, API endpoints, URLs and JavaScript files. Lists support checkboxes, Shift-click ranges and batch actions. Task filters and the new-task node picker accept multiple values. See [Asset Center](/en/guide/assets) and [Batch operations](/en/guide/batch).
+
 ## Interface at a glance
 
-<Shot src="/images/en/ui/03-assets.png" alt="Asset Center" caption="Asset Center in a local demo, with the UI in English." />
+<Shot src="/images/en/ui/03-assets.png" alt="Asset Center" caption="Asset Center after the authorized cloud scan of gh0xe9.top, with the UI in English." />
 
 <Shot src="/images/en/ui/08-notify-settings.png" alt="Notification settings" caption="Notification settings. Channel secrets are shown only as a masked “set” state." />

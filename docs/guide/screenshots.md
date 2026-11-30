@@ -1,6 +1,8 @@
 # 界面与完整流程
 
-本页按「从新建项目到闭环」的顺序展示当前产品界面。所有截图来自本地演示环境：扫描目标是本机测试服务，AWS 画面来自本地 moto 模拟端点，不是真实云账号。口令与令牌已脱敏。
+本页按一次完整测绘的顺序展示当前界面。主流程截图来自 2026 年 11 月 30 日（日本标准时间）的授权测绘：2 台腾讯云 2C2G 节点扫描团队自有域名 `gh0xe9.top`，结果回传到平台。口令与令牌已脱敏。
+
+变化监控、通知和 AWS 同步等部分画面仍来自本机演示或本地 moto 模拟，会在对应小节标明。云账号配置与销毁步骤的细述见 [云节点下发](/guide/cloud)。
 
 <div class="diagram">
 
@@ -29,112 +31,109 @@
 
 ## 2. 控制台
 
-登录后的控制台汇总项目、任务、资产、在线节点和发现项，并提供资产检索入口。
+登录后的控制台汇总项目、任务、资产和发现项，并提供资产检索入口。
 
-<Shot src="/images/zh/ui/02-dashboard.png" alt="控制台" caption="控制台。演示数据来自本机环境。" />
+<Shot src="/images/live/20-home-dashboard.png" alt="控制台" caption="控制台。数据来自当天的授权云上测绘。" />
 
-## 3. 创建项目、接入节点
+## 3. 接入扫描节点
 
-先建立项目，再在「节点」页创建扫描节点。创建对话框会给出节点 ID、一次性令牌和启动命令。每个节点使用独立的 NATS 凭证，只能访问自己的主题。
+可以在本机用一次性令牌接入 compose 扫描器，步骤见 [Lite 自托管部署](/guide/deploy)。要把节点开在云上时，先填写接入地址和镜像下载地址，再按可售规则下发。本次走的是腾讯云 2C2G。
 
-<div class="na-shot-grid">
-<figure>
+<Shot src="/images/live/03-settings-scanner-node-connect-address.png" alt="节点接入地址" caption="远程节点使用的 NATS 接入地址。" />
 
-![新建项目](/images/zh/deploy/15-project-create.png)
+<Shot src="/images/live/04-cloud-node-dispatch-form-2c2g.png" alt="云节点下发" caption="选择账号、2C2G 和数量后下发。" />
 
-<figcaption>新建项目</figcaption>
-</figure>
-<figure>
+<Shot src="/images/live/07-nodes-cloud-nodes-online.png" alt="云节点在线" caption="两台云节点已注册并在线。" />
 
-![创建节点](/images/zh/deploy/10-node-create.png)
-
-<figcaption>创建扫描节点</figcaption>
-</figure>
-</div>
-
-<Shot src="/images/zh/deploy/11-node-connect-info.png" alt="节点接入信息" caption="节点令牌只显示一次，截图中已脱敏。平台只保存哈希。" />
-
-<Shot src="/images/zh/ui/07-nodes.png" alt="节点列表" caption="节点上线后会出现在节点列表中。" />
+节点数量也可以交给 [伸缩策略](/guide/autoscale) 自动维持，该功能默认关闭。
 
 ## 4. 添加目标并下发扫描
 
-在项目中创建任务：第一步粘贴目标，第二步选择引擎与参数，第三步确认后下发。较大目标列表可以在在线节点之间分片。
+在项目中创建任务：第一步粘贴授权目标，第二步选择引擎与参数，第三步确认后下发。可以选择一个或多个在线节点，或留空由平台分配，见 [批量操作](/guide/batch)。
+
+<Shot src="/images/live/09-task-wizard-step1-target.png" alt="填写目标" caption="填写扫描目标。本次目标为授权域名 gh0xe9.top。" />
+
+<Shot src="/images/live/10-task-wizard-step2-params.png" alt="任务参数" caption="端口范围、超时、目录探测与爬虫。" />
+
+<Shot src="/images/live/11-task-wizard-step3-confirm.png" alt="确认下发" caption="确认任务名、节点和所属项目后下发。" />
+
+## 5. 任务执行与结果
+
+任务详情显示进度、发现的资产和日志。任务可以暂停并从断点恢复；失败后可按系统设置自动重试。节点中断后，也可以由其他在线节点续跑。
+
+<Shot src="/images/live/13-task-list-running.png" alt="任务运行中" caption="任务中心：云节点任务运行中。" />
+
+<Shot src="/images/live/14-task-detail-running.png" alt="任务详情运行中" caption="任务详情在扫描过程中的进度。" />
+
+<Shot src="/images/live/15-task-detail-completed.png" alt="任务已完成" caption="任务完成，结果已回传。" />
+
+<Shot src="/images/live/16-task-logs.png" alt="任务日志" caption="日志中的解析地址与开放端口。" />
+
+<Shot src="/images/zh/lifecycle/settings-retry.png" alt="重试与自动恢复设置" caption="在系统设置中配置失败重试，以及节点中断后的自动恢复。该设置画面来自本机演示。" />
+
+## 6. 复核资产
+
+资产中心使用紧凑行高，并可统计敏感信息、API、URL 和 JS 文件数量。列显示可以自定义，见 [资产中心](/guide/assets)。
+
+<Shot src="/images/live/18-asset-center.png" alt="资产中心" caption="资产中心中的测绘结果。" />
+
+<Shot src="/images/live/17-project-detail-tasks.png" alt="项目详情" caption="项目详情中的任务与资产统计。" />
 
 <div class="na-shot-grid">
 <figure>
 
-![填写目标](/images/zh/deploy/16-task-targets.png)
+![HTTPS 详情](/images/live/19-asset-detail-https-443.png)
 
-<figcaption>填写扫描目标</figcaption>
+<figcaption>资产详情：443 端口的响应头</figcaption>
 </figure>
 <figure>
 
-![任务参数](/images/zh/deploy/17-task-params.png)
+![指纹](/images/live/19a-asset-detail-fingerprint-tab.png)
 
-<figcaption>引擎与扫描参数</figcaption>
+<figcaption>指纹页签</figcaption>
+</figure>
+<figure>
+
+![爬虫](/images/live/19b-asset-detail-crawler-tab.png)
+
+<figcaption>爬虫页签</figcaption>
+</figure>
+<figure>
+
+![证书](/images/live/19c-asset-detail-certificate.png)
+
+<figcaption>证书页签</figcaption>
 </figure>
 </div>
 
-<Shot src="/images/zh/deploy/18-task-confirm.png" alt="确认下发" caption="确认摘要后下发任务。" />
-
-## 5. 任务执行：进度、暂停与恢复
-
-任务详情显示进度、断点、发现的资产和日志。任务可以暂停并从断点恢复；失败后可按系统设置自动重试，节点中断后也可以自动续跑。
-
-<Shot src="/images/zh/ui/05-task-detail.png" alt="任务详情" caption="已完成任务的详情与发现项。" />
-
-<Shot src="/images/zh/lifecycle/task-paused.png" alt="已暂停的任务" caption="演示任务在本地网段扫描过程中被暂停，稍后可从断点恢复。" />
-
-<Shot src="/images/zh/lifecycle/settings-retry.png" alt="重试与自动恢复设置" caption="在系统设置中配置失败重试次数、退避时间，以及节点中断后的自动恢复。" />
-
-## 6. 复核资产与详情标签
-
-资产中心汇总会话中的资产。详情页除了端口响应和 HTTP 证据，还包括目录扫描、爬虫、CORS、Source Map 等标签。
-
-<Shot src="/images/zh/ui/03-assets.png" alt="资产中心" caption="资产中心。" />
-
-<Shot src="/images/zh/ui/04-asset-detail.png" alt="资产详情" caption="资产详情页的总览与标签。" />
+以下标签页的示例来自本机演示站点，用于说明界面，而不是对外部目标的检测教程：
 
 <div class="na-shot-grid">
 <figure>
 
 ![目录扫描](/images/zh/lifecycle/dirscan.png)
 
-<figcaption>目录扫描标签</figcaption>
-</figure>
-<figure>
-
-![爬虫](/images/zh/lifecycle/crawler.png)
-
-<figcaption>同源爬虫标签</figcaption>
+<figcaption>目录扫描标签（本机演示）</figcaption>
 </figure>
 <figure>
 
 ![CORS](/images/zh/lifecycle/cors.png)
 
-<figcaption>CORS 标签</figcaption>
-</figure>
-<figure>
-
-![Source Map](/images/zh/lifecycle/sourcemap.png)
-
-<figcaption>Source Map 标签</figcaption>
+<figcaption>CORS 标签（本机演示）</figcaption>
 </figure>
 </div>
 
-这些发现来自本机演示站点，用于说明界面，而不是对外部目标的检测教程。
-
 ## 7. 变化监控
 
-在项目的「监控与变更」中开启定时复扫，指定本机或授权范围内的目标与端口。复扫后会记录新增端口、标题变化、资产下线与恢复。
+在项目的「监控与变更」中开启定时复扫。复扫后会记录新增端口、标题变化、资产下线与恢复。下面两张图来自本机演示环境。
 
-<Shot src="/images/zh/lifecycle/monitor-config.png" alt="定时复扫配置" caption="为本地演示地址 127.0.0.21 和 127.0.0.22 配置定时复扫。" />
+<Shot src="/images/zh/lifecycle/monitor-config.png" alt="定时复扫配置" caption="为本机演示地址配置定时复扫。" />
 
-<Shot src="/images/zh/ui/06-project-monitor.png" alt="变更历史" caption="项目中的变更历史：新增端口、资产下线、恢复上线和标题变化。" />
+<Shot src="/images/zh/ui/06-project-monitor.png" alt="变更历史" caption="项目中的变更历史。" />
 
 ## 8. 通知
 
-变化可以通过钉钉、飞书、企业微信或通用 Webhook 推送。密钥只以脱敏状态回显。
+变化可以通过钉钉、飞书、企业微信或通用 Webhook 推送。密钥只以脱敏状态回显。该画面来自本机演示。
 
 <Shot src="/images/zh/ui/08-notify-settings.png" alt="通知设置" caption="通知通道与通知语言。密钥已脱敏。" />
 
@@ -142,9 +141,9 @@
 
 项目或任务可以导出 Excel 或 PDF。报告语言跟随当前界面。
 
-<Shot src="/images/zh/lifecycle/export-menu.png" alt="导出菜单" caption="在项目页选择导出 Excel 或 PDF。" />
+<Shot src="/images/live/21-report-export-menu.png" alt="导出菜单" caption="在界面中选择导出 Excel 或 PDF。" />
 
-<Shot src="/images/zh/lifecycle/export-pdf.png" alt="PDF 报告第一页" caption="导出的项目 PDF 第一页，内容全部是本机 127.0.0.0/8 演示资产。" />
+<Shot src="/images/live/22-report-export-done.png" alt="导出完成" caption="PDF 报告导出完成。" />
 
 ## 10. 同步 AWS 资产
 
@@ -166,3 +165,11 @@ AWS 源把 EC2 与 Elastic IP 以只读方式写入资产中心。本站截图�
 </div>
 
 配置说明见 [AWS 资产源](/guide/aws)。
+
+## 11. 用完后销毁云主机
+
+云主机按量计费，验证或扫描结束后应销毁实例。
+
+<Shot src="/images/live/23-cloud-node-terminate-confirm.png" alt="销毁确认" caption="销毁云节点前的确认。" />
+
+<Shot src="/images/live/25-cloud-instances-after-termination.png" alt="销毁后列表为空" caption="销毁后，云实例列表为空。" />

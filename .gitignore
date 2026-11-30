@@ -5,3 +5,8 @@ docs/.vitepress/dist
 *.log
 .env
 .env.*
+
+# Promo film is distributed separately and must not be committed.
+docs/public/media/*.mp4
+docs/public/media/*.webm
+docs/public/media/*.mov

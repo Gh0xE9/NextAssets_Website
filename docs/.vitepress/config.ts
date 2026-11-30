@@ -4,10 +4,20 @@ const github = 'https://github.com/Gh0xE9/NextAssets'
 
 const zhNav: DefaultTheme.NavItem[] = [
   { text: '介绍', link: '/guide/introduction' },
-  { text: '功能', link: '/guide/features' },
-  { text: '界面与流程', link: '/guide/screenshots' },
-  { text: '部署', link: '/guide/deploy' },
-  { text: 'AWS', link: '/guide/aws' },
+  {
+    text: '指南',
+    items: [
+      { text: '功能说明', link: '/guide/features' },
+      { text: '界面与完整流程', link: '/guide/screenshots' },
+      { text: 'Lite 自托管部署', link: '/guide/deploy' },
+      { text: '云节点下发', link: '/guide/cloud' },
+      { text: '远程节点与 frp', link: '/guide/frp' },
+      { text: '资产中心', link: '/guide/assets' },
+      { text: '伸缩策略', link: '/guide/autoscale' },
+      { text: '批量操作', link: '/guide/batch' },
+      { text: 'AWS 资产源', link: '/guide/aws' },
+    ],
+  },
   { text: '配置', link: '/guide/configuration' },
   { text: '更新日志', link: '/guide/changelog' },
   { text: 'GitHub', link: github, target: '_blank', rel: 'noopener noreferrer' },
@@ -15,10 +25,20 @@ const zhNav: DefaultTheme.NavItem[] = [
 
 const enNav: DefaultTheme.NavItem[] = [
   { text: 'Introduction', link: '/en/guide/introduction' },
-  { text: 'Features', link: '/en/guide/features' },
-  { text: 'UI and lifecycle', link: '/en/guide/screenshots' },
-  { text: 'Deploy', link: '/en/guide/deploy' },
-  { text: 'AWS', link: '/en/guide/aws' },
+  {
+    text: 'Guides',
+    items: [
+      { text: 'Features', link: '/en/guide/features' },
+      { text: 'UI and lifecycle', link: '/en/guide/screenshots' },
+      { text: 'Lite self-hosted deploy', link: '/en/guide/deploy' },
+      { text: 'Cloud node dispatch', link: '/en/guide/cloud' },
+      { text: 'Remote nodes and frp', link: '/en/guide/frp' },
+      { text: 'Asset Center', link: '/en/guide/assets' },
+      { text: 'Auto-scaling policy', link: '/en/guide/autoscale' },
+      { text: 'Batch operations', link: '/en/guide/batch' },
+      { text: 'AWS asset source', link: '/en/guide/aws' },
+    ],
+  },
   { text: 'Configuration', link: '/en/guide/configuration' },
   { text: 'Changelog', link: '/en/guide/changelog' },
   { text: 'GitHub', link: github, target: '_blank', rel: 'noopener noreferrer' },
@@ -26,13 +46,28 @@ const enNav: DefaultTheme.NavItem[] = [
 
 const zhSidebar: DefaultTheme.Sidebar = [
   {
-    text: 'NextAssets',
+    text: '开始',
     items: [
       { text: '产品介绍', link: '/guide/introduction' },
       { text: '功能说明', link: '/guide/features' },
-      { text: '界面与完整流程', link: '/guide/screenshots' },
       { text: 'Lite 自托管部署', link: '/guide/deploy' },
+    ],
+  },
+  {
+    text: '使用指南',
+    items: [
+      { text: '界面与完整流程', link: '/guide/screenshots' },
+      { text: '云节点下发', link: '/guide/cloud' },
+      { text: '远程节点与 frp', link: '/guide/frp' },
+      { text: '资产中心', link: '/guide/assets' },
+      { text: '伸缩策略', link: '/guide/autoscale' },
+      { text: '批量操作', link: '/guide/batch' },
       { text: 'AWS 资产源', link: '/guide/aws' },
+    ],
+  },
+  {
+    text: '参考',
+    items: [
       { text: '系统配置', link: '/guide/configuration' },
       { text: '更新日志', link: '/guide/changelog' },
     ],
@@ -41,13 +76,28 @@ const zhSidebar: DefaultTheme.Sidebar = [
 
 const enSidebar: DefaultTheme.Sidebar = [
   {
-    text: 'NextAssets',
+    text: 'Start',
     items: [
       { text: 'Introduction', link: '/en/guide/introduction' },
       { text: 'Features', link: '/en/guide/features' },
-      { text: 'UI and lifecycle', link: '/en/guide/screenshots' },
       { text: 'Lite self-hosted deploy', link: '/en/guide/deploy' },
+    ],
+  },
+  {
+    text: 'Guides',
+    items: [
+      { text: 'UI and lifecycle', link: '/en/guide/screenshots' },
+      { text: 'Cloud node dispatch', link: '/en/guide/cloud' },
+      { text: 'Remote nodes and frp', link: '/en/guide/frp' },
+      { text: 'Asset Center', link: '/en/guide/assets' },
+      { text: 'Auto-scaling policy', link: '/en/guide/autoscale' },
+      { text: 'Batch operations', link: '/en/guide/batch' },
       { text: 'AWS asset source', link: '/en/guide/aws' },
+    ],
+  },
+  {
+    text: 'Reference',
+    items: [
       { text: 'System configuration', link: '/en/guide/configuration' },
       { text: 'Changelog', link: '/en/guide/changelog' },
     ],
@@ -67,7 +117,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#003894' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'NextAssets' }],
-    ['meta', { property: 'og:image', content: '/images/en/ui/02-dashboard.png' }],
+    ['meta', { property: 'og:image', content: '/media/poster.jpg' }],
   ],
   themeConfig: {
     logo: { src: '/brand/logo-nav.png', alt: 'NextAssets' },

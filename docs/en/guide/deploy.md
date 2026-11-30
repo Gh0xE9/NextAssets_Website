@@ -4,6 +4,8 @@ This guide builds the current platform and scanner nodes from source. The screen
 
 Only scan targets you own or are authorized to test. The demo target below is a temporary container on the compose network.
 
+This build still expects you to copy `.env.example` to `.env` and fill in the required secrets before `docker compose up`. Automatic `.env` generation is a planned follow-up and is not included yet. To run scanners on cloud hosts, or to reach NATS from behind NAT, continue with [Cloud node dispatch](/en/guide/cloud) and [Remote nodes and frp](/en/guide/frp).
+
 ## 0. Prerequisites
 
 - A Linux host with Docker and the Compose v2 plugin (`docker compose version` prints a version), plus `git` and `openssl`.
