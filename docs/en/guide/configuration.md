@@ -1,0 +1,70 @@
+# System configuration
+
+NextAssets is configured in two places: environment variables used at deploy time, and business settings stored in the `system_settings` table and edited under System Settings after sign-in.
+
+## Environment variables
+
+The Lite deployment injects these values from `.env`. The product repository includes a complete `.env.example`.
+
+| Variable | Purpose |
+| --- | --- |
+| `POSTGRES_PASSWORD` / `REDIS_PASSWORD` | Database and Redis passwords |
+| `NATS_TOKEN` | Password the platform uses to connect to NATS |
+| `NATS_SYS_PASSWORD` | NATS system account password, used to disconnect a node when it is deleted or reset |
+| `NATS_CALLOUT_SEED` / `NATS_CALLOUT_ISSUER` | Key pair that signs per-node NATS credentials |
+| `ADMIN_USER` / `ADMIN_PASSWORD` | Initial administrator. An empty password is generated on first start |
+| `SECRET_KEY` | Master key that encrypts cloud credentials, notification webhooks and related secrets |
+| `WEB_BIND` / `WEB_PORT` | Web listener, default `0.0.0.0:18080` |
+| `NATS_BIND` / `NATS_PORT` | NATS listener, default `127.0.0.1:14222` |
+| `SCANNER_NODE_ID` / `SCANNER_NODE_TOKEN` | ID and token of the local scanner node |
+| `NEXTASSETS_PDF_FONT` | Optional. Path to a CJK font file when exporting PDF from a self-built binary |
+| `NPM_REGISTRY` / `GOPROXY` | Optional. Package mirrors used while building images |
+
+Back up `SECRET_KEY`. If it is rotated or lost, settings already encrypted in the database cannot be decrypted and must be entered again.
+
+## System Settings page
+
+After sign-in, open System Settings. The groups are as follows.
+
+### Default scan parameters
+
+The new-task wizard starts from the default ports, concurrency and timeout set here. This page also controls how many times a failed task is retried, the backoff, and whether work resumes from a checkpoint when a node is interrupted.
+
+<Shot src="/images/en/lifecycle/settings-retry.png" alt="Default scan parameters" caption="Default scan parameters, including automatic retries and auto-resume." />
+
+### Notifications
+
+Configure DingTalk, Feishu, WeCom and a generic webhook, choose the notification language, and select which change events are pushed. When saving, leave a secret field empty to keep the stored value. Test buttons send a message with the saved configuration.
+
+<Shot src="/images/en/ui/08-notify-settings.png" alt="Notification settings" caption="Notification settings. Secrets are shown only as a masked state." />
+
+### Scanner nodes
+
+Set the NATS connect address used by remote nodes (`platform.public_nats_url`) and related scanner-image settings.
+
+### Cloud nodes
+
+Credentials for optional elastic compute used to launch scanner nodes are entered here. They are write-only and encrypted at rest when a master key is set.
+
+### AWS
+
+Configure the read-only EC2 / Elastic IP sync. See [AWS asset source](/en/guide/aws).
+
+### AI assistant
+
+Optional. The dashboard assistant stays disabled until an endpoint, API key and model are saved. This site does not treat the assistant as a core feature.
+
+### Account & security
+
+Account settings, including the admin password. The first sign-in with a generated password forces a password change.
+
+## How secrets are stored
+
+Notification webhooks, signing secrets, AWS keys and similar fields are write-only: when settings are read, the API returns a masked “set” state. When `SECRET_KEY` is present, these values are stored with AES-GCM. Without a master key they are stored in plaintext and a warning is printed at startup.
+
+## Language-related settings
+
+- UI language: follows the browser, or is chosen manually in the header or on the sign-in page (Chinese or English).
+- Notification language: set independently under System Settings → Notifications.
+- Exported reports: follow the UI language at export time.
+- Backend, scanner and startup logs: English.

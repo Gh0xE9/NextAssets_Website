@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 500" width="1180" height="500" role="img" aria-label="Platform, message bus and scanner nodes">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#003894"/></marker>
+</defs>
+<rect width="1180" height="500" rx="16" fill="#f7f8fc"/>
+<text x="40" y="38" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="20" font-weight="700" fill="#003894">Platform, message bus and scanner nodes</text>
+<rect x="40" y="60" width="720" height="210" rx="16" fill="#eef3fb" stroke="#d3deee"/>
+<text x="60" y="84" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" font-weight="700" fill="#003894">Platform</text>
+<rect x="60" y="100" width="210" height="74" rx="12" fill="#ffffff" stroke="#c5cdd8"/>
+<text x="165.0" y="128" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">Web UI</text>
+<text x="165.0" y="150" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Chinese / English</text>
+<rect x="290" y="100" width="210" height="74" rx="12" fill="#ffffff" stroke="#c5cdd8"/>
+<text x="395.0" y="128" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">Platform API</text>
+<text x="395.0" y="150" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Task dispatch, English logs</text>
+<rect x="520" y="100" width="220" height="74" rx="12" fill="#ffffff" stroke="#c5cdd8"/>
+<text x="630.0" y="128" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">PostgreSQL + Redis</text>
+<text x="630.0" y="150" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Assets and encrypted secrets</text>
+<rect x="200" y="188" width="400" height="68" rx="12" fill="#fff8d6" stroke="#c5cdd8"/>
+<text x="400.0" y="216" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">NATS JetStream</text>
+<text x="400.0" y="238" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Per-node credentials, isolated subjects</text>
+<rect x="790" y="90" width="350" height="160" rx="12" fill="#ffffff" stroke="#c5cdd8"/>
+<text x="965.0" y="118" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">Scanner nodes</text>
+<text x="965.0" y="140" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">NextAssets engine and embedded fscan.</text>
+<text x="965.0" y="158" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Pause, resume from a checkpoint, or retry.</text>
+<rect x="40" y="300" width="545" height="100" rx="12" fill="#ffffff" stroke="#c5cdd8"/>
+<text x="312.5" y="328" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">AWS asset source</text>
+<text x="312.5" y="350" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Official AWS SDK for Go v2.</text>
+<text x="312.5" y="368" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Read-only Describe APIs for EC2 and Elastic IP.</text>
+<rect x="615" y="300" width="525" height="100" rx="12" fill="#ffffff" stroke="#c5cdd8"/>
+<text x="877.5" y="328" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="15" font-weight="700" fill="#003894">Notifications and export</text>
+<text x="877.5" y="350" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">DingTalk, Feishu, WeCom, or a webhook.</text>
+<text x="877.5" y="368" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">Excel and PDF follow the UI language.</text>
+<line x1="600" y1="222" x2="790" y2="165" stroke="#003894" stroke-width="1.7" marker-end="url(#arr)"/>
+<line x1="790" y1="185" x2="600" y2="240" stroke="#003894" stroke-width="1.7" marker-end="url(#arr)"/>
+<line x1="312" y1="270" x2="312" y2="300" stroke="#003894" stroke-width="1.7" marker-end="url(#arr)"/>
+<line x1="700" y1="270" x2="800" y2="300" stroke="#003894" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="590" y="450" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, PingFang SC, Microsoft YaHei, Source Han Sans SC, system-ui, sans-serif" font-size="12" fill="#5b6578">The platform and a node can share one host. Remote nodes only need to reach the published NATS address.</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "name": "nextassets-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Official NextAssets product website (Chinese / English).",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
