@@ -121,7 +121,7 @@ const t = computed(() =>
       </div>
     </section>
 
-    <section class="na-band na-band-dark">
+    <section class="na-band">
       <div class="na-wrap">
         <AssetMapAnimation :lang="isEn ? 'en' : 'zh'" />
       </div>
