@@ -16,7 +16,7 @@ Built-in names are shown in English in the UI:
 
 <Shot src="/images/capabilities/zh-schedules-templates.png" alt="Strategy templates" caption="Built-in strategy templates (Chinese UI). Enable directory listing and crawling only on authorized targets." />
 
-**Save as template** stores the ports, engine, fscan options and node policy you are using as a custom template. Built-in templates cannot be deleted; custom templates can be edited or removed.
+**Save as template** stores the ports, engines (NextAssets and/or fscan), fscan options and node policy you are using as a custom template. Built-in templates cannot be deleted; custom templates can be edited or removed.
 
 In the new-task wizard on **Scan tasks**, choose **Use a strategy template** to apply ports, engine and options in one click, then adjust them if needed. fscan options appear as switches, selects and inputs — you do not assemble a command line. This documentation does not describe exploits or attack payloads.
 

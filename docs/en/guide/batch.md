@@ -7,7 +7,7 @@ Asset, task, project and node lists all support multi-select. Filters that shoul
 Tick a row at the left of the table, or use the header checkbox to select the page. Hold Shift and click another row to select the range between the two clicks. A selection bar then appears above the list, for example:
 
 - **Assets**: export, tags and batch delete.
-- **Tasks**: pause, resume, retry, cancel, and delete.
+- **Tasks**: pause, resume, retry, cancel, and delete dispatched tasks. You will be asked to confirm; a running task is cancelled first, then deleted. The task record and scan logs are removed, while discovered assets stay in Asset Center. Long names and target lists in Task Center are truncated, with the full text on hover.
 - **Projects and nodes**: the batch actions those lists provide, including delete.
 
 <Shot src="/images/ops/assets-selected-zh.png" alt="Assets selected" caption="Checkboxes and the batch action bar in Asset Center." />

@@ -4,6 +4,8 @@ This page records the product capabilities described on this site, matching what
 
 ## 2026-12-01
 
+- A scan task can now run the NextAssets and fscan engines together against the same targets, merging results onto the same assets. The wizard explains what each engine writes. A dedicated NextAssets POC scanning module remains planned for a later release; the Lite fscan engine already has an on/off POC option.
+- Task Center can delete dispatched scan tasks, including in batch: a running task is cancelled first, then deleted, and discovered assets stay in Asset Center. Long names and target lists are truncated, with the full text on hover.
 - Documentation now matches the current console: passive mapping, scan strategies and scheduled scans, asset-change comparison, exposure monitoring, notification events, multi-user access, and first-run `.env` generation.
 - `./scripts/up.sh` / `make env` / `gen-env.sh` generate random secrets and NATS keys only when `.env` is missing; an existing file is never overwritten. Plain `docker compose up` still needs a prepared `.env`.
 - Asset Center links vulnerabilities to each asset and can export every matching row; node batch-delete can force-remove a busy node and requeue unfinished work.
