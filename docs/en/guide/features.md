@@ -65,6 +65,14 @@ Asset Center uses compact rows, a column picker, and per-asset counts for sensit
 
 **System Settings → Users and permissions** provides administrator, read-only and project-member roles. The existing `admin` account cannot be locked out or deleted. See [Notifications and users](/en/guide/access). An official MCP interface lets an AI client perform the same operator actions under that RBAC, including dispatching official scanner nodes. See [MCP interface](/en/guide/mcp).
 
+## Detection rules
+
+The **Detection rules** page (`/rules`) hosts the user fingerprint library and the Nuclei template library: fingerprint rules combine header / body / title / favicon-hash conditions with version extraction and ship with every task; Nuclei templates are imported as multi-document YAML, deduplicated by content, and tasks that select the Nuclei engine carry the enabled templates to the node, with hits landing in the Vulnerability Center linked to assets. Subdomain brute force is a task-wizard switch (~100k dictionary, wildcard filtering, custom words); the Asset Center's import dialog parses fscan text, Nuclei JSONL, nmap XML and plain lines with one-click rescan. See [Detection rules](/en/guide/rules).
+
+## Enterprise intel
+
+The **Enterprise intel** page (`/intel`) connects the Qichacha or Tianyancha open platforms: query ICP filings by company (license number, domains, site name, filing company), compare filed domains against the Asset Center and send them to a scan in one click; the equity penetration graph shows a company's holdings, and clicking a node penetrates that company. Providers bill per query, the same keyword is cached for 24 hours, and every call is recorded. See [Enterprise intel](/en/guide/intel).
+
 ## Interface at a glance
 
 <Shot src="/images/capabilities/en-home.png" alt="Console home" caption="Current console home: a single KPI row and a compact status bar. When the AI assistant is off, it is a short banner, not a full column." />

@@ -66,6 +66,16 @@ The assistant has exactly the current account's permissions and never escalates:
 
 Administrators can review every assistant tool call under **System Settings → AI audit**: time, user, tool, redacted arguments, gate (direct, confirm, secure input), the user's decision and the result. Calls blocked by policy are recorded too.
 
+## Example: dispatch a scan in one sentence
+
+Describe the job in the chat box; the assistant calls the platform tools and reports the task number back:
+
+<Shot src="/images/zh/ai/08-ai-dispatch.png" alt="AI dispatching a scan" caption="One sentence creates the project and dispatches a dual-engine scan; the AI reports the task number." />
+
+When the scan finishes, ask for the outcome and the assistant summarizes every host and finding, including the captured weak-credential evidence:
+
+<Shot src="/images/zh/ai/09-ai-summary.png" alt="AI summarizing findings" caption="AI summary: hosts, ports, vulnerability names, severity and credentials." />
+
 ## Boundaries
 
 Scan only assets you own or are authorized to inventory. The assistant does not provide exploit code, attack payloads or attack instructions. Provisioning cloud nodes creates instances in your own cloud account and may incur charges.

@@ -1,6 +1,16 @@
 # Changelog
 
-This page records the product capabilities described on this site, matching what the current self-hosted source already exposes in the UI. The product repository is tagged v0.0.1. A public GitHub mirror may lag the latest source; treat the latest source as the reference.
+This page records the product capabilities described on this site, matching what the current self-hosted source already exposes in the UI. The product repository is tagged v0.0.3. A public GitHub mirror may lag the latest source; treat the latest source as the reference.
+
+## 2026-12-01 (v0.0.3)
+
+- New **Detection rules** page: a user fingerprint library (header / body / title / favicon-hash AND conditions, version extraction, YAML / JSON bulk import, offline testing) and a Nuclei template library (multi-document import, content dedupe, enable / disable, 768 KB task bundle cap).
+- The engine list expands to `nextassets,fscan,nuclei`: Nuclei templates ride the task payload to the node, hits land in the Vulnerability Center linked to assets; the node image bundles the nuclei binary.
+- Subdomain brute force becomes a task option: a built-in ~100k dictionary with cancellation, wildcard-DNS filtering, custom words and a size cap; discovered subdomains join the same scan.
+- The Asset Center gains **Import results**: plain lines, fscan text, Nuclei JSONL and nmap XML are auto-detected, archived under the project, with one-click rescan.
+- New **Enterprise intel** page with Qichacha / Tianyancha open-platform access: ICP filing lookup (domains compared against the Asset Center, one-click dispatch) and the equity penetration graph; billed providers get a 24-hour cache and a query history.
+- The AI assistant gains nine tools (fingerprint library, Nuclei templates, result import and more), and Markdown tables in assistant replies now render correctly.
+- Weak-credential passwords are no longer masked; findings record and display them exactly as found.
 
 ## 2026-12-01
 

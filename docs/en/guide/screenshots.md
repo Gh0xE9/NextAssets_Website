@@ -183,3 +183,25 @@ After the cloud walkthrough, these pages cover day-to-day operations. Each has i
 - [Asset changes](/en/guide/changes) — compare two scans for additions, removals and port changes.
 - [Exposure monitoring](/en/guide/monitoring) — certificate expiry and watched ports from the existing inventory.
 - [Notifications and users](/en/guide/access) — channels, events and multi-user access.
+
+## AI-assisted dispatch and detection rules (December 2026)
+
+Describe a job in one sentence; the assistant creates the project, dispatches the dual-engine scan and reports back the task number.
+
+<Shot src="/images/zh/ai/08-ai-dispatch.png" alt="AI dispatching a scan" caption="One sentence creates the project and dispatches a dual-engine scan; the AI reports the task number." />
+
+When the scan finishes, ask for the outcome and the assistant summarizes every host and finding, including the captured weak-credential evidence.
+
+<Shot src="/images/zh/ai/09-ai-summary.png" alt="AI summarizing findings" caption="AI summary: hosts, ports, vulnerability names, severity and credentials." />
+
+The Detection rules page keeps the user fingerprint library and the Nuclei template library; enabled content ships with every scan task.
+
+<Shot src="/images/capabilities/zh-rules-fingerprint.png" alt="Fingerprint library" caption="Detection rules → Fingerprints: rule list, bulk import and offline testing." />
+
+<Shot src="/images/capabilities/zh-rules-nuclei.png" alt="Nuclei template library" caption="Detection rules → Nuclei templates: multi-document import and enable / disable." />
+
+The task wizard gains a Nuclei engine checkbox and a subdomain brute-force switch; every hit lands in the Vulnerability Center linked to its asset.
+
+<Shot src="/images/capabilities/zh-task-wizard.png" alt="Task wizard" caption="Task wizard: Nuclei engine and subdomain brute-force switch." />
+
+<Shot src="/images/capabilities/zh-vuln-center.png" alt="Vulnerability Center" caption="Vulnerability Center: hits linked to assets, projects and source tasks." />

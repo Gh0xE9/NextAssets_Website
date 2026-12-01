@@ -183,3 +183,25 @@ AWS 源把 EC2 与 Elastic IP 以只读方式写入资产中心。本站截图�
 - [资产变更](/guide/changes)：对比两次扫描的新增、消失和端口变化。
 - [暴露监测](/guide/monitoring)：按已有清单检查证书到期和受监视端口。
 - [通知与用户](/guide/access)：通知渠道、事件和多用户权限。
+
+## 对话式扫描与检测规则（2026 年 12 月）
+
+用一句话向 AI 助手交代任务：自动创建项目、下发双引擎扫描并回报任务编号。
+
+<Shot src="/images/zh/ai/08-ai-dispatch.png" alt="AI 下发扫描任务" caption="一句话创建项目并下发双引擎扫描，AI 回报任务编号。" />
+
+扫完直接问结果：AI 汇总全部主机与漏洞，包括捕获到的弱口令凭据证据。
+
+<Shot src="/images/zh/ai/09-ai-summary.png" alt="AI 汇总扫描结果" caption="AI 汇总扫描结果：主机、端口、漏洞名称、风险等级与凭证。" />
+
+「检测规则」页承载用户指纹库与 Nuclei 模板库，启用内容随任务下发到扫描节点。
+
+<Shot src="/images/capabilities/zh-rules-fingerprint.png" alt="指纹库" caption="检测规则 → 指纹库：规则列表、批量导入与离线测试。" />
+
+<Shot src="/images/capabilities/zh-rules-nuclei.png" alt="Nuclei 模板库" caption="检测规则 → Nuclei 模板：多文档导入与启停。" />
+
+任务向导新增 Nuclei 引擎勾选与子域名爆破开关；全部命中进入漏洞中心并关联资产。
+
+<Shot src="/images/capabilities/zh-task-wizard.png" alt="任务向导" caption="新建任务向导：Nuclei 引擎与子域名爆破开关。" />
+
+<Shot src="/images/capabilities/zh-vuln-center.png" alt="漏洞中心" caption="漏洞中心：命中关联到资产、项目与来源任务。" />
