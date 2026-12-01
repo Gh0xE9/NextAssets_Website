@@ -10,6 +10,7 @@ The source is published at [GitHub.com/Gh0xE9/NextAssets](https://github.com/Gh0
 
 - Create projects for assets you are authorized to review, and keep IPs, domains, ports and web evidence in one place.
 - Connect one or more scanner nodes, slice targets across them, and collect results in a single Asset Center.
+- Review corroborated findings in Vulnerability Center, and enable or disable scanner nodes from the Nodes page without deleting them.
 - Inspect directory probing, the same-origin crawler, CORS, Source Map and fingerprint data on an asset detail page.
 - Pull assets from FOFA, Hunter or Quake: query the official match count first, then store a chosen number of records and scan them through the same pipeline.
 - Apply scan strategy templates, and run cron or interval schedules in a timezone you choose.

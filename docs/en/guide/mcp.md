@@ -1,6 +1,6 @@
 # MCP interface
 
-NextAssets exposes an official [Model Context Protocol](https://modelcontextprotocol.io) interface so an AI client can perform the same operator actions already available in the console, including listing assets, creating and controlling scan tasks, and dispatching or terminating official cloud scanner nodes. Authorization reuses the console roles; there is no second permission matrix.
+NextAssets exposes an official [Model Context Protocol](https://modelcontextprotocol.io) interface so an AI client can perform the same operator actions already available in the console, including listing assets and Vulnerability Center findings, creating and controlling scan tasks (including the bundled POC option), enabling or disabling nodes, and dispatching or terminating official cloud scanner nodes. Authorization reuses the console roles; there is no second permission matrix.
 
 ## Enable and issue a token
 

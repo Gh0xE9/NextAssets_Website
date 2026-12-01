@@ -544,6 +544,25 @@
   text-underline-offset: 2px;
 }
 
+.na-star-history {
+  padding-top: 8px;
+  padding-bottom: 64px;
+}
+
+.na-star-history a {
+  display: block;
+  max-width: 52rem;
+}
+
+.na-star-history img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .na-btn {
     transition: none;

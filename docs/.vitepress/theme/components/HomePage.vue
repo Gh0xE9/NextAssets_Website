@@ -24,10 +24,10 @@ const t = computed(() =>
         featLead: 'Cloud walkthrough screenshots were taken on 30 November 2026 against the team’s own domain gh0xe9.top, using two Tencent Cloud 2C2G scanner nodes. Console pages added later were recaptured from the current UI. Secrets are redacted. A few settings pages still use a local demo or a local AWS mock, and are labelled as such.',
         features: [
           { n: '01', t: 'Projects, tasks and assets', d: 'Work is organized as project, task and asset. Targets can be IPs, CIDRs, domains or URLs, and can be pinned to one node or sliced across many.' },
-          { n: '02', t: 'Cloud scanner nodes', d: 'Save a Tencent Cloud account, publish a scanner image URL, and dispatch a sellable host rule such as 2C2G. An optional auto-scaling policy (off by default) keeps a min/max pool; new nodes resume interrupted work.' },
+          { n: '02', t: 'Cloud scanner nodes', d: 'Save a Tencent Cloud account, publish a scanner image URL, and dispatch a sellable host rule such as 2C2G. Nodes can be enabled or disabled without being deleted: a disabled node is not assigned new work, while in-flight tasks finish on that node. An optional auto-scaling policy (off by default) keeps a min/max pool; new nodes resume interrupted work.' },
           { n: '03', t: 'Passive mapping', d: 'Store official FOFA, Hunter or Quake credentials, query a match count, then pull a chosen number of assets and scan them through the same pipeline.' },
           { n: '04', t: 'Scan strategies', d: 'Apply built-in or saved templates in the task wizard. Schedule cron or interval scans in a chosen timezone, with run-now, history and next-run times.' },
-          { n: '05', t: 'Asset Center', d: 'Compact rows, a column picker, per-asset counts, and vulnerabilities linked to each asset. Export all matching rows as CSV or JSON, or a selected-asset report.' },
+          { n: '05', t: 'Asset Center and Vulnerability Center', d: 'Compact rows, a column picker, and per-asset counts. Vulnerability Center lists corroborated findings across assets (filters, export, and links back to the asset). Weak-credential and unauthenticated-access hits need a supporting fingerprint or identifying response; generic HTTP 200 results are not stored as default passwords.' },
           { n: '06', t: 'Change, monitoring and access', d: 'Compare two scans, watch certificate expiry and critical ports from the inventory, notify on task and risk events, and assign administrator, read-only or project-member roles.' },
         ],
         stillTitle: 'The product, as it runs',
@@ -45,6 +45,8 @@ const t = computed(() =>
         deployCta: 'Read the deploy guide',
         frpCta: 'Remote nodes and frp',
         filmTitle: 'See the path end to end',
+        starTitle: 'Star History',
+        starLead: 'GitHub star history for Gh0xE9/NextAssets, from the official Star History chart.',
       }
     : {
         kicker: 'Gh0xE9  ·  自托管攻击面管理',
@@ -60,10 +62,10 @@ const t = computed(() =>
         featLead: '云上测绘流程截图拍摄于 2026 年 11 月 30 日：使用 2 台腾讯云 2C2G 扫描节点，对团队自有域名 gh0xe9.top 做了一次授权测绘。控制台后续页面已按当前界面重新截取。密钥均已脱敏。少量设置页仍来自本机演示或本地 AWS 模拟，文中会单独标明。',
         features: [
           { n: '01', t: '项目、任务与资产', d: '以项目、任务、资产为工作流。目标可以是 IP、网段、域名或 URL，既可指定单节点，也可在多个在线节点之间分片。' },
-          { n: '02', t: '云扫描节点', d: '保存腾讯云账号，配置扫描器镜像下载地址，再按可售规则（例如 2C2G）下发。可选的伸缩策略默认关闭，新节点会从断点继续未完成的任务。' },
+          { n: '02', t: '云扫描节点', d: '保存腾讯云账号，配置扫描器镜像下载地址，再按可售规则（例如 2C2G）下发。节点可停用而不必删除：停用后不再分配新任务，进行中的任务会跑完。可选的伸缩策略默认关闭，新节点会从断点继续未完成的任务。' },
           { n: '03', t: '被动测绘', d: '在设置中保存 FOFA、Hunter 或 Quake 的官方凭据，先查询命中数量，再按指定条数拉取到本地，并用同一条扫描链路复核。' },
           { n: '04', t: '扫描策略', d: '在新建任务向导中套用内置或自定义模板。可按所选时区做 Cron 或固定间隔的定时扫描，并查看立即运行、历史和下次运行时间。' },
-          { n: '05', t: '资产中心', d: '紧凑行高、可自定义列，漏洞已按资产统计。可按筛选条件导出全部匹配结果（CSV / JSON），也可导出选中资产报告。' },
+          { n: '05', t: '资产中心与漏洞中心', d: '紧凑行高、可自定义列，并按资产统计数量。漏洞中心汇总已证实的命中，可筛选、导出并跳转到对应资产。弱口令和未授权类命中需要指纹或可识别响应支持，纯 HTTP 200 不会记为默认密码。' },
           { n: '06', t: '变更、监测与权限', d: '对比两次扫描，按已有清单检查证书到期和高危端口，按事件发送通知，并以管理员、只读或项目成员分配权限。' },
         ],
         stillTitle: '实际运行中的产品',
@@ -81,6 +83,8 @@ const t = computed(() =>
         deployCta: '阅读部署指南',
         frpCta: '远程节点与 frp',
         filmTitle: '把整条链路看完',
+        starTitle: 'Star History',
+        starLead: '以 GitHub 仓库 Gh0xE9/NextAssets 为准，图表来自官方 Star History。',
       }
 )
 </script>
@@ -174,5 +178,21 @@ const t = computed(() =>
         <a href="https://gh0xe9.top" target="_blank" rel="noopener noreferrer">gh0xe9.top</a>。
       </template>
     </p>
+
+    <section class="na-section na-star-history" aria-labelledby="star-history-heading">
+      <h2 id="star-history-heading">{{ t.starTitle }}</h2>
+      <p class="sec-lead">{{ t.starLead }}</p>
+      <a
+        href="https://www.star-history.com/#Gh0xE9/NextAssets&Date"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="https://api.star-history.com/svg?repos=Gh0xE9/NextAssets&type=Date"
+          alt="Star History Chart for Gh0xE9/NextAssets"
+          loading="lazy"
+        />
+      </a>
+    </section>
   </div>
 </template>

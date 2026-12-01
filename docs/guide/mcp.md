@@ -1,6 +1,6 @@
 # MCP 接口
 
-平台提供官方 [Model Context Protocol](https://modelcontextprotocol.io) 接口，让 AI 客户端以当前账号的权限操作控制台里已有的能力，包括查看资产、创建和控制扫描任务、下发和销毁云扫描节点。权限与界面、HTTP API 使用同一套角色，不会另外建一份权限表。
+平台提供官方 [Model Context Protocol](https://modelcontextprotocol.io) 接口，让 AI 客户端以当前账号的权限操作控制台里已有的能力，包括查看资产和漏洞中心、创建和控制扫描任务（含一等 POC 扫描选项）、启用或停用节点，以及下发和销毁云扫描节点。权限与界面、HTTP API 使用同一套角色，不会另外建一份权限表。
 
 ## 启用与签发令牌
 
