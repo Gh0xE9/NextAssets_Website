@@ -4,7 +4,9 @@ This guide builds the current platform and scanner nodes from source. The screen
 
 Only scan targets you own or are authorized to test. The demo target below is a temporary container on the compose network.
 
-This build still expects you to copy `.env.example` to `.env` and fill in the required secrets before `docker compose up`. Automatic `.env` generation is a planned follow-up and is not included yet. To run scanners on cloud hosts, or to reach NATS from behind NAT, continue with [Cloud node dispatch](/en/guide/cloud) and [Remote nodes and frp](/en/guide/frp).
+On a fresh host, run `./scripts/up.sh -d`. If `.env` is missing, the script calls `scripts/gen-env.sh` to create random secrets and NATS callout keys from `.env.example`, then starts Compose in the background. `make env` only generates the file; `make up` generates it if needed and then runs `docker compose up` in the foreground (it does not pass `-d`). If `.env` already exists, the generator leaves it untouched.
+
+Plain `docker compose up` still requires a prepared `.env`, because Compose cannot invent those secrets by itself. You can also copy `.env.example` and edit it by hand. To run scanners on cloud hosts, or to reach NATS from behind NAT, continue with [Cloud node dispatch](/en/guide/cloud) and [Remote nodes and frp](/en/guide/frp).
 
 ## 0. Prerequisites
 
@@ -24,6 +26,17 @@ cd NextAssets
 <Shot src="/images/en/deploy/02-clone.png" alt="Clone" caption="Cloning the source. If a public mirror is a commit behind, build from the revision you actually checked out." />
 
 ## 2. Configure `.env`
+
+Generate the file once, then build and start (this is also what `./scripts/up.sh` does; pass `-d` to the script for a detached start):
+
+```bash
+./scripts/gen-env.sh
+# optional: edit ADMIN_PASSWORD, WEB_BIND, NPM_REGISTRY, GOPROXY, …
+docker compose --profile agent build
+docker compose up -d
+```
+
+`gen-env.sh` is a no-op when `.env` already exists. Generating NATS callout keys needs Go once, or a built `backend/nextassets` binary. To fill a copy by hand instead:
 
 ```bash
 cp .env.example .env

@@ -11,11 +11,15 @@ The source is published at [GitHub.com/Gh0xE9/NextAssets](https://github.com/Gh0
 - Create projects for assets you are authorized to review, and keep IPs, domains, ports and web evidence in one place.
 - Connect one or more scanner nodes, slice targets across them, and collect results in a single Asset Center.
 - Inspect directory probing, the same-origin crawler, CORS, Source Map and fingerprint data on an asset detail page.
-- Schedule rescans, track new ports, title changes, and assets going offline or coming back, and push those events to DingTalk, Feishu, WeCom or a webhook.
-- Export a project or a task as Excel or PDF.
-- Import EC2 instances and Elastic IPs from AWS as a read-only asset source.
+- Pull assets from FOFA, Hunter or Quake: query the official match count first, then store a chosen number of records and scan them through the same pipeline.
+- Apply scan strategy templates, and run cron or interval schedules in a timezone you choose.
+- Compare two scans, and monitor certificate expiry and critical ports from the inventory you already have.
+- Send task, node, risk and monitoring events to DingTalk, Feishu, WeCom or a webhook.
+- Export every asset that matches the current filters (CSV / JSON), or export a project / task report as Excel or PDF.
+- Import EC2 instances and Elastic IPs from AWS as a read-only asset source. Dispatching AWS scanner nodes is not documented as a finished walkthrough until that path is enabled on your account.
 - Dispatch scanner nodes in your own Tencent Cloud account, and use frp when the platform has no public ingress so remote nodes can reach NATS.
 - Optionally keep a min/max pool of cloud scanners with an auto-scaling policy (off by default). New nodes resume interrupted tasks from their checkpoint.
+- Manage users in System Settings with administrator, read-only and project-member roles. The existing admin account cannot be locked out.
 
 ## What it is not
 
@@ -35,13 +39,13 @@ Work is organized as **project → task → asset**. The platform is a Go backen
 
 The UI is available in Chinese and English. It follows the browser language by default and can be switched in the header or on the sign-in page. Backend, scanner and startup logs are in English. Exported reports follow the UI language; the notification language is set under System Settings → Notifications.
 
-The Lite deployment builds images from source and starts PostgreSQL, Redis, NATS and the platform with `docker compose`. You still prepare `.env` from `.env.example`; automatic generation is a planned follow-up. See [Lite self-hosted deploy](/en/guide/deploy). Cloud nodes, frp and auto-scaling have their own guides.
+On a first run, `./scripts/up.sh -d` or `make env` generates `.env` and NATS keys only when the file is missing, then starts PostgreSQL, Redis, NATS and the platform. An existing `.env` is never overwritten. Plain `docker compose up` still requires a prepared `.env`. See [Lite self-hosted deploy](/en/guide/deploy). Cloud nodes, frp, passive mapping, scan strategies and auto-scaling have their own guides.
 
 ## About the screenshots
 
 Most walkthrough screenshots come from an authorized mapping on 30 November 2026: two Tencent Cloud 2C2G nodes scanned the team’s own domain `gh0xe9.top`, and results returned to the platform over NATS. Credentials and tokens are redacted.
 
-Some settings and change-monitoring shots still come from a local demo. AWS sync shots use a local moto mock, not a real cloud account. The surrounding text says which is which.
+Console pages added later — the redesigned home, passive mapping, scan strategies, asset changes, exposure monitoring and user access — were recaptured from the current UI. Some settings shots still come from a local demo. AWS sync shots use a local moto mock, not a real cloud account. The surrounding text says which is which.
 
 ## Use boundary
 

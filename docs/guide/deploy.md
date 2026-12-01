@@ -4,7 +4,9 @@
 
 请只扫描你拥有或已获授权的目标。下文中的演示目标是 compose 网络里临时启动的本机容器。
 
-当前版本仍需从 `.env.example` 准备 `.env` 并填好必要密钥，然后执行 `docker compose up`。自动生成 `.env` 是后续计划，尚未包含在本版本中。若要把扫描器开到云主机，或平台位于 NAT 之后，请接着阅读 [云节点下发](/guide/cloud) 与 [远程节点与 frp](/guide/frp)。
+全新主机推荐执行 `./scripts/up.sh -d`。它会在缺少 `.env` 时调用 `scripts/gen-env.sh`，根据 `.env.example` 生成随机密钥和 NATS callout 密钥，再以后台方式启动 compose。`make env` 只负责生成文件；`make up` 等价于先生成再执行前台的 `docker compose up`（不会加上 `-d`）。若 `.env` 已经存在，生成脚本不会改动它。
+
+直接执行 `docker compose up` 时，必须事先准备好 `.env`，因为 Compose 不会自行补全密钥。也可以继续手动复制 `.env.example` 后编辑。若要把扫描器开到云主机，或平台位于 NAT 之后，请接着阅读 [云节点下发](/guide/cloud) 与 [远程节点与 frp](/guide/frp)。
 
 ## 0. 环境要求
 
@@ -24,6 +26,17 @@ cd NextAssets
 <Shot src="/images/zh/deploy/02-clone.png" alt="克隆仓库" caption="克隆源码。若公开镜像的提交落后于最新源码，请以你实际检出的版本为准。" />
 
 ## 2. 配置 `.env`
+
+推荐先生成，再构建并启动（`./scripts/up.sh` 会做同样的事；若要用 `-d` 后台启动，把参数传给脚本即可）：
+
+```bash
+./scripts/gen-env.sh
+# 可按需修改 ADMIN_PASSWORD、WEB_BIND、NPM_REGISTRY、GOPROXY 等
+docker compose --profile agent build
+docker compose up -d
+```
+
+若 `.env` 已存在，`gen-env.sh` 不会改动它。生成 NATS callout 密钥需要本机有一次 Go 环境，或已经编译出 `backend/nextassets`。若要手动填写：
 
 ```bash
 cp .env.example .env

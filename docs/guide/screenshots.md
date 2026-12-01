@@ -31,9 +31,9 @@
 
 ## 2. 控制台
 
-登录后的控制台汇总项目、任务、资产和发现项，并提供资产检索入口。
+登录后的控制台用一行指标汇总项目、任务、资产、在线节点、指纹和风险，下面是运行中、排队、今日新增等状态。界面时间按本机时区显示。AI 助手未启用时，只在顶部显示一条提示，不会占掉右侧一列。
 
-<Shot src="/images/live/20-home-dashboard.png" alt="控制台" caption="控制台。数据来自当天的授权云上测绘。" />
+<Shot src="/images/live/20-home-dashboard.png" alt="控制台" caption="当前控制台首页。资产数据来自对 gh0xe9.top 的授权云上测绘，界面已按现行布局更新。" />
 
 ## 3. 接入扫描节点
 
@@ -173,3 +173,13 @@ AWS 源把 EC2 与 Elastic IP 以只读方式写入资产中心。本站截图�
 <Shot src="/images/live/23-cloud-node-terminate-confirm.png" alt="销毁确认" caption="销毁云节点前的确认。" />
 
 <Shot src="/images/live/25-cloud-instances-after-termination.png" alt="销毁后列表为空" caption="销毁后，云实例列表为空。" />
+
+## 12. 后续在控制台里的页面
+
+云上测绘跑通之后，控制台还提供这些日常操作入口，步骤见对应指南：
+
+- [被动测绘](/guide/passive)：从 FOFA / Hunter / Quake 先查总量再拉取，并下发扫描。
+- [扫描策略](/guide/schedules)：策略模板与定时扫描。
+- [资产变更](/guide/changes)：对比两次扫描的新增、消失和端口变化。
+- [暴露监测](/guide/monitoring)：按已有清单检查证书到期和受监视端口。
+- [通知与用户](/guide/access)：通知渠道、事件和多用户权限。

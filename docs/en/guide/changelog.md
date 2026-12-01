@@ -2,12 +2,19 @@
 
 This page records the product capabilities described on this site, matching what the current self-hosted source already exposes in the UI. The product repository is tagged v0.0.1. A public GitHub mirror may lag the latest source; treat the latest source as the reference.
 
+## 2026-12-01
+
+- Documentation now matches the current console: passive mapping, scan strategies and scheduled scans, asset-change comparison, exposure monitoring, notification events, multi-user access, and first-run `.env` generation.
+- `./scripts/up.sh` / `make env` / `gen-env.sh` generate random secrets and NATS keys only when `.env` is missing; an existing file is never overwritten. Plain `docker compose up` still needs a prepared `.env`.
+- Asset Center links vulnerabilities to each asset and can export every matching row; node batch-delete can force-remove a busy node and requeue unfinished work.
+- Home and the new console pages were recaptured from the current UI. The promo film is still not committed to git.
+
 ## 2026-11-30
 
 - The homepage uses a wider layout, the product logo, a film poster (and an optional player), and an animation of how mapping results return to the console.
 - Walkthrough screenshots from the authorized `gh0xe9.top` cloud scan on the same day replace outdated UI images, and the guides add more step-by-step operations.
 - New documentation: Tencent Cloud node dispatch (including the image download URL and the node connect address), forwarding NATS with frp v0.72.0, Asset Center column picking and counts, the auto-scaling policy, and list multi-select with multi-value filters.
-- The deploy guide now states that `.env` is still copied from `.env.example` before `docker compose up`. Automatic generation is a planned follow-up.
+- The deploy guide at the time still said `.env` had to be copied from `.env.example` before `docker compose up`. Automatic generation is documented as current behaviour as of 2026-12-01.
 - The product itself gained, in the same period: a viewport-adaptive console, compact asset tables with a column picker, cloud nodes that load a scanner image from an archive URL, an auto-scaling policy (off by default; new nodes resume interrupted tasks), and batch actions on lists.
 
 ## Capabilities covered by the current documentation
@@ -22,11 +29,19 @@ This page records the product capabilities described on this site, matching what
 - Multi-select, Shift-click ranges, batch actions, and multi-value filters.
 - Pause, resume from a checkpoint, retry on failure, and continue after a node interruption.
 - Asset detail tabs for directory probing, the same-origin crawler, CORS, Source Map, fingerprints and certificates.
+- First-run `./scripts/up.sh` or `make env` generates secrets when `.env` is missing; an existing file is left untouched.
+- Passive mapping: FOFA / Hunter / Quake count-then-pull, with import or direct dispatch into the existing scan pipeline.
+- Scan strategy templates and timezone-aware cron or interval schedules.
+- Asset-change comparison; exposure monitoring of certificate expiry and watched ports from the inventory, with no extra public probes.
+- Notification events for task completed or failed, node offline, new risk, certificate expiry, critical ports, and asset changes; channels can be tested individually.
+- Multi-user access with administrator, read-only and project-member roles; the existing `admin` account cannot be locked out.
+- Vulnerabilities linked to assets; full filtered export of assets, tasks and projects.
 - Scheduled project rescans and change history; DingTalk, Feishu, WeCom and generic webhook notifications.
 - Excel / PDF export of a project or a task, with the report language following the UI.
-- AWS asset source: official AWS SDK for Go v2, read-only Describe APIs for EC2 and Elastic IPs, masked credentials, encrypted at rest when a master key is set.
+- AWS asset source: official AWS SDK for Go v2, read-only Describe APIs for EC2 and Elastic IPs, masked credentials, encrypted at rest when a master key is set. AWS scanner-node dispatch is not documented as a finished walkthrough.
 
 ## This site
 
+- 2026-12-01: Guides added for passive mapping, scan strategies, asset changes, exposure monitoring, notifications and users, and first-run `.env` generation corrected to match the product.
 - 2026-11-30: Wider homepage, mapping animation and demo stills, with guides updated from the same day’s real operations.
 - 2026-11-30: First release of the Chinese and English product site, with features, lifecycle screenshots, Lite deploy, AWS and system configuration.

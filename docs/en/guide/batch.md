@@ -31,6 +31,8 @@ Tick a row at the left of the table, or use the header checkbox to select the pa
 
 Confirm the selection before you delete. Batch delete cannot be undone.
 
+If a node still has unfinished tasks, a normal delete skips that node. When you need to remove it anyway, confirm **Force-delete and requeue**: the node is removed even if work is still running, and the unfinished work is requeued onto other online nodes and resumed from its checkpoint. Use force-delete only when you intend to take that node out of service.
+
 ## Multi-value filters
 
 Project, status and node filters in Task Center accept several values at once. You can, for example, list running or interrupted tasks across two projects.

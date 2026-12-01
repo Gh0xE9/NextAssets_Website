@@ -16,7 +16,7 @@ On a narrower window the new count columns may require horizontal scrolling. Hid
 
 A gear button sits next to Refresh. It selects which columns are visible. The choice is stored in the browser, and you can restore the default set in one click. The asset tables on project and task detail pages use the same control.
 
-Keep IP, domain, port and title visible, and turn on the sensitive-info, API, URL and JavaScript count columns when you need them.
+Keep IP, domain, port and title visible, and turn on the sensitive-info, API, URL, JavaScript and vulnerability count columns when you need them.
 
 ## Counts
 
@@ -25,11 +25,17 @@ The header cards total sensitive findings, API endpoints, URLs and JavaScript fi
 - A count of zero is shown in grey.
 - Clicking a count opens the asset and the corresponding detail tab.
 
-Vulnerabilities are not yet linked to a single asset in the data model, so the table has no per-asset vulnerability count. Findings still appear in task detail and in the dashboard risk summary.
+Vulnerabilities are linked to individual assets. The **Vulnerabilities** card at the top shows the total, and the matching column can be turned on in the table. Clicking a count opens that asset on the **Vulnerabilities** tab.
+
+## Export
+
+**Export all as CSV** and **Export all as JSON** in the table toolbar write **every asset that matches the current filters**, not only the rows already loaded on the page, up to 50,000 rows. After you select rows, you can also export a report for the selection. Project and task pages still export Excel and PDF; see [Features](/en/guide/features).
 
 ## Asset detail
 
-The detail view keeps identity, port responses and HTTP headers, and uses tabs for fingerprints, the crawler, certificates, directory probing, CORS, Source Map, APIs and sensitive findings.
+The detail view keeps identity, port responses and HTTP headers, and uses tabs for fingerprints, the crawler, certificates, directory probing, CORS, Source Map, APIs, sensitive findings and vulnerabilities.
+
+<Shot src="/images/capabilities/zh-asset-detail-vulns.png" alt="Vulnerabilities tab on asset detail" caption="The Vulnerabilities tab on asset detail (Chinese UI). The example is the local demo container 172.21.0.1:6080, used to show how a finding is attached to one asset." />
 
 <div class="na-shot-grid">
 <figure>

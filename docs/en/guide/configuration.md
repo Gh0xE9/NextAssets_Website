@@ -4,7 +4,7 @@ NextAssets is configured in two places: environment variables used at deploy tim
 
 ## Environment variables
 
-The Lite deployment injects these values from `.env`. The product repository includes a complete `.env.example`.
+The Lite deployment injects these values from `.env`. The product repository includes a complete `.env.example`. On a first run, `./scripts/gen-env.sh` (or `make env` / `./scripts/up.sh`) creates the file only when it is missing; an existing `.env` is never overwritten. See [Lite self-hosted deploy](/en/guide/deploy).
 
 | Variable | Purpose |
 | --- | --- |
@@ -32,11 +32,19 @@ The new-task wizard starts from the default ports, concurrency and timeout set h
 
 <Shot src="/images/en/lifecycle/settings-retry.png" alt="Default scan parameters" caption="Default scan parameters, including automatic retries and auto-resume." />
 
+### Passive mapping
+
+Store official FOFA, Qianxin Hunter OpenAPI and 360 Quake API credentials for the Passive mapping page. Secrets are write-only and are never echoed. See [Passive mapping](/en/guide/passive).
+
 ### Notifications
 
-Configure DingTalk, Feishu, WeCom and a generic webhook, choose the notification language, and select which change events are pushed. When saving, leave a secret field empty to keep the stored value. Test buttons send a message with the saved configuration.
+Configure DingTalk, Feishu, WeCom and a generic webhook, choose the notification language, and select the events to send: task completed or failed, node offline, new risk found, certificate expiring, critical port exposed, and the existing asset-change events. When saving, leave a secret field empty to keep the stored value. Each configured channel can be tested on its own. See [Notifications and users](/en/guide/access).
 
 <Shot src="/images/en/ui/08-notify-settings.png" alt="Notification settings" caption="Notification settings. Secrets are shown only as a masked state." />
+
+### Exposure monitoring
+
+When enabled, the inventory already collected is evaluated at the configured interval for certificate expiry windows and watched ports. Results appear on the Exposure monitoring page. No new public probes are sent. See [Exposure monitoring](/en/guide/monitoring).
 
 ### Scanner nodes
 
@@ -58,9 +66,13 @@ Optional. The dashboard assistant stays disabled until an endpoint, API key and 
 
 Account settings, including the admin password. The first sign-in with a generated password forces a password change.
 
+### Users and permissions
+
+An administrator can create users and assign the administrator, read-only or project-member role. The existing `admin` account cannot be locked out or deleted from the UI. See [Notifications and users](/en/guide/access).
+
 ## How secrets are stored
 
-Notification webhooks, signing secrets, AWS keys and similar fields are write-only: when settings are read, the API returns a masked “set” state. When `SECRET_KEY` is present, these values are stored with AES-GCM. Without a master key they are stored in plaintext and a warning is printed at startup.
+Notification webhooks, signing secrets, cloud-account keys, passive-mapping API keys and similar fields are write-only: when settings are read, the API returns a masked “set” state. When `SECRET_KEY` is present, these values are stored with AES-GCM. Without a master key they are stored in plaintext and a warning is printed at startup.
 
 ## Language-related settings
 

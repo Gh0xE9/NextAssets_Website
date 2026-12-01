@@ -18,21 +18,29 @@ A local node can be started from the compose `scanner` service after the node ID
 
 A task runs until it finishes or is cancelled. It can be paused and resumed from a checkpoint. Failed tasks can be retried automatically, using the attempt count and backoff configured under System Settings → Default scan parameters. If a node goes offline or restarts mid-task, work can resume from the checkpoint on an online node.
 
-The current engines are the NextAssets mapping engine (port and service identification, web probing, screenshots, GeoIP / ASN) and the embedded fscan engine (fingerprints, weak-credential and POC hits, selected per task). Directory probing uses a small built-in wordlist and is rate limited; the crawler stays same-origin. Enable those checks only on authorized targets.
+The current engines are the NextAssets mapping engine (port and service identification, web probing, screenshots, GeoIP / ASN) and the embedded fscan engine (fingerprints, weak-credential and POC hits, selected per task). fscan options appear in the new-task wizard as switches, selects and inputs; you do not assemble a command line. Directory probing uses a small built-in wordlist and is rate limited; the crawler stays same-origin. Enable those checks only on authorized targets.
 
 ## Asset detail
 
-The asset detail page keeps basic inventory, the port response, certificate and HTTP headers, and tabs for API endpoints, sensitive data, JS endpoints, directory scan, crawler, CORS, Source Map and fingerprints. Findings appear on the task detail page with a severity and a link back to the source task.
+The asset detail page keeps basic inventory, the port response, certificate and HTTP headers, and tabs for API endpoints, sensitive data, JS endpoints, directory scan, crawler, CORS, Source Map, fingerprints and vulnerabilities. Vulnerabilities are linked to assets, shown as a count in Asset Center, and listed on the asset-detail Vulnerabilities tab.
 
-## Change monitoring and notifications
+## Passive mapping and scan strategies
 
-The Monitoring & changes tab of a project can enable scheduled rescans, with a target list and a port range. After each rescan the platform compares results with the assets already in the project and records new ports, assets that went offline (not found again in that port range), assets that came back online, and title changes.
+Store official FOFA, Qianxin Hunter OpenAPI or 360 Quake credentials under **System Settings → Passive mapping**. On the Passive mapping page, select platforms, enter each vendor’s query syntax, request the match count, then pull a chosen number of assets. You can dispatch a scan from that page or import the job into the new-task wizard. See [Passive mapping](/en/guide/passive).
 
-Notification channels are DingTalk, Feishu, WeCom and a generic webhook, configured under System Settings → Notifications. Webhook URLs and signing secrets are stored as secrets: the API returns a masked status, and values are encrypted at rest when `SECRET_KEY` is set. The notification language can be chosen independently of the UI language.
+**Scan strategies** holds built-in and saved templates, plus cron or interval schedules. The new-task wizard can apply a template in one click. See [Scan strategies](/en/guide/schedules).
+
+## Change, monitoring and notifications
+
+**Asset Center → Asset Changes** compares two completed scans and shows added or disappeared assets and port or service changes. The older Monitoring & changes view on a project still records scheduled-rescan results. See [Asset changes](/en/guide/changes).
+
+**Exposure monitoring** evaluates certificate expiry and watched ports from the inventory already collected. It does not send new public probes. See [Exposure monitoring](/en/guide/monitoring).
+
+Notification channels are DingTalk, Feishu, WeCom and a generic webhook, configured under System Settings → Notifications, with a test button on each channel. Wired events include task completed or failed, node offline, new risk found, certificate expiring, critical port exposed, and the existing asset-change events. Webhook URLs and signing secrets are stored as secrets; notification bodies never include secrets. See [Notifications and users](/en/guide/access).
 
 ## Export
 
-A project or a task can be exported as Excel (`.xlsx`) or PDF. Reports include the asset list, findings and a change summary, and follow the UI language. The platform image ships a CJK font. If you export PDF from a self-built binary, install a TrueType CJK font or point `NEXTASSETS_PDF_FONT` at a `.ttf` / `.ttc` file.
+Asset Center can export every row that matches the current filters as CSV or JSON (up to 50,000 rows), or export a report for the selected assets. A project or a task can still be exported as Excel (`.xlsx`) or PDF. Reports include the asset list, findings and a change summary, and follow the UI language. The platform image ships a CJK font. If you export PDF from a self-built binary, install a TrueType CJK font or point `NEXTASSETS_PDF_FONT` at a `.ttf` / `.ttc` file.
 
 ## AWS asset source
 
@@ -49,12 +57,16 @@ Save a Tencent Cloud account and a scanner image download URL in System Settings
 
 The auto-scaling policy is off by default. When enabled, it keeps a min/max pool of cloud scanners, and new nodes resume interrupted tasks from their checkpoint. See [Auto-scaling policy](/en/guide/autoscale).
 
-## Asset lists and batch operations
+## Asset lists, batch operations and access
 
-Asset Center uses compact rows, a column picker, and per-asset counts for sensitive findings, API endpoints, URLs and JavaScript files. Lists support checkboxes, Shift-click ranges and batch actions. Task filters and the new-task node picker accept multiple values. See [Asset Center](/en/guide/assets) and [Batch operations](/en/guide/batch).
+Asset Center uses compact rows, a column picker, and per-asset counts for sensitive findings, API endpoints, URLs, JavaScript files and vulnerabilities. Lists support checkboxes, Shift-click ranges and batch actions. Task filters and the new-task node picker accept multiple values. When a node still has unfinished work, you can confirm a force-delete and the work is requeued. See [Asset Center](/en/guide/assets) and [Batch operations](/en/guide/batch).
+
+**System Settings → Users and permissions** provides administrator, read-only and project-member roles. The existing `admin` account cannot be locked out or deleted. See [Notifications and users](/en/guide/access).
 
 ## Interface at a glance
 
-<Shot src="/images/en/ui/03-assets.png" alt="Asset Center" caption="Asset Center after the authorized cloud scan of gh0xe9.top, with the UI in English." />
+<Shot src="/images/capabilities/en-home.png" alt="Console home" caption="Current console home: a single KPI row and a compact status bar. When the AI assistant is off, it is a short banner, not a full column." />
+
+<Shot src="/images/en/ui/03-assets.png" alt="Asset Center" caption="Asset Center after the authorized cloud scan of gh0xe9.top, with the current English UI." />
 
 <Shot src="/images/en/ui/08-notify-settings.png" alt="Notification settings" caption="Notification settings. Channel secrets are shown only as a masked “set” state." />

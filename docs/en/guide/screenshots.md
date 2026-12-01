@@ -31,9 +31,9 @@ The UI is available in Chinese and English and can be switched on the sign-in pa
 
 ## 2. Dashboard
 
-The dashboard summarizes projects, tasks, assets and findings, and provides an entry point for asset search.
+The home page uses a single KPI row for projects, tasks, assets, online nodes, fingerprints and risks, with a compact status bar underneath for running, queued and newly added items. Timestamps follow the local timezone. When the AI assistant is off, it appears as a short banner rather than a full column.
 
-<Shot src="/images/live/20-home-dashboard-en.png" alt="Dashboard" caption="Dashboard after the authorized cloud scan, with the UI in English." />
+<Shot src="/images/live/20-home-dashboard-en.png" alt="Dashboard" caption="Current console home. Asset totals come from the authorized scan of gh0xe9.top; the layout matches the current UI." />
 
 ## 3. Connect scanner nodes
 
@@ -173,3 +173,13 @@ Cloud hosts are billed while they run. Terminate them when the scan or verificat
 <Shot src="/images/live/23-cloud-node-terminate-confirm.png" alt="Terminate confirmation" caption="Confirmation before terminating cloud nodes." />
 
 <Shot src="/images/live/25-cloud-instances-after-termination.png" alt="Empty instance list" caption="The cloud instance list is empty after termination." />
+
+## 12. Later console pages
+
+After the cloud walkthrough, these pages cover day-to-day operations. Each has its own guide:
+
+- [Passive mapping](/en/guide/passive) — query a FOFA / Hunter / Quake match count, pull assets, and dispatch a scan.
+- [Scan strategies](/en/guide/schedules) — templates and scheduled scans.
+- [Asset changes](/en/guide/changes) — compare two scans for additions, removals and port changes.
+- [Exposure monitoring](/en/guide/monitoring) — certificate expiry and watched ports from the existing inventory.
+- [Notifications and users](/en/guide/access) — channels, events and multi-user access.
