@@ -60,7 +60,11 @@ Configure the read-only EC2 / Elastic IP sync. See [AWS asset source](/en/guide/
 
 ### AI assistant
 
-Optional. The dashboard assistant stays disabled until an endpoint, API key and model are saved. This site does not treat the assistant as a core feature.
+Optional. Pick a provider, fill in an OpenAI-compatible API Base, an API key and a model that supports function calling, turn on **Enable AI assistant**, save, and use **Test connection**. The API key is stored encrypted and never shown again. Once configured, the assistant operates the platform with the signed-in user's permissions. See [AI assistant](/en/guide/ai-assistant).
+
+### AI audit
+
+Administrators only. Lists every tool call the AI assistant made: who, which tool, redacted arguments, how it was gated, and the result.
 
 ### Account & security
 
