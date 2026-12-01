@@ -29,3 +29,5 @@ The existing `admin` account is kept. It cannot be locked out, and it cannot be 
 <Shot src="/images/capabilities/en-settings-users.png" alt="Users and permissions" caption="Users and permissions. The Delete action on admin is disabled so the initial administrator cannot be locked out." />
 
 Password changes remain under **System Settings → Account and security**. Signing in with a generated initial password still requires a password change before the rest of the console can be used.
+
+For tokens and AI clients, see [MCP interface](/en/guide/mcp). Personal access tokens are issued under **System Settings → MCP** and use the same roles as above.

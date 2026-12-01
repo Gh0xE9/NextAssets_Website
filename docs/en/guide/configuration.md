@@ -66,6 +66,10 @@ Optional. The dashboard assistant stays disabled until an endpoint, API key and 
 
 Account settings, including the admin password. The first sign-in with a generated password forces a password change.
 
+### MCP
+
+Issue a personal access token for the current account so an AI client can connect to `/mcp`. The token is shown once and can be revoked. Permissions match the console role, and tool results never echo secrets. See [MCP interface](/en/guide/mcp).
+
 ### Users and permissions
 
 An administrator can create users and assign the administrator, read-only or project-member role. The existing `admin` account cannot be locked out or deleted from the UI. See [Notifications and users](/en/guide/access).

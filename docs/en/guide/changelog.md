@@ -37,6 +37,7 @@ This page records the product capabilities described on this site, matching what
 - Asset-change comparison; exposure monitoring of certificate expiry and watched ports from the inventory, with no extra public probes.
 - Notification events for task completed or failed, node offline, new risk, certificate expiry, critical ports, and asset changes; channels can be tested individually.
 - Multi-user access with administrator, read-only and project-member roles; the existing `admin` account cannot be locked out.
+- Official MCP interface: `/mcp` on the same UI port (Streamable HTTP), with revocable personal tokens issued in Settings, the same RBAC as the console, and no secrets in tool results.
 - Vulnerabilities linked to assets; full filtered export of assets, tasks and projects.
 - Scheduled project rescans and change history; DingTalk, Feishu, WeCom and generic webhook notifications.
 - Excel / PDF export of a project or a task, with the report language following the UI.
@@ -44,6 +45,7 @@ This page records the product capabilities described on this site, matching what
 
 ## This site
 
+- 2026-12-01: MCP interface guide added, covering token issuance, client connection, and how administrator / read-only / project-member roles apply to tool calls.
 - 2026-12-01: Guides added for passive mapping, scan strategies, asset changes, exposure monitoring, notifications and users, and first-run `.env` generation corrected to match the product.
 - 2026-11-30: Wider homepage, mapping animation and demo stills, with guides updated from the same day’s real operations.
 - 2026-11-30: First release of the Chinese and English product site, with features, lifecycle screenshots, Lite deploy, AWS and system configuration.

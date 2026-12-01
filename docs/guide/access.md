@@ -29,3 +29,5 @@
 <Shot src="/images/capabilities/zh-settings-users.png" alt="用户与权限" caption="用户与权限。admin 的删除按钮不可用，避免把初始管理员锁在门外。" />
 
 口令修改仍在「系统设置 → 账户与安全」。首次使用生成口令登录时，会先强制修改口令。
+
+令牌和自动化接入见 [MCP 接口](/guide/mcp)。个人访问令牌在「系统设置 → MCP 接口」签发，权限与上述角色相同。

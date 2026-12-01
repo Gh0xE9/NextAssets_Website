@@ -61,7 +61,7 @@ The auto-scaling policy is off by default. When enabled, it keeps a min/max pool
 
 Asset Center uses compact rows, a column picker, and per-asset counts for sensitive findings, API endpoints, URLs, JavaScript files and vulnerabilities. Lists support checkboxes, Shift-click ranges and batch actions. Task filters and the new-task node picker accept multiple values. When a node still has unfinished work, you can confirm a force-delete and the work is requeued. See [Asset Center](/en/guide/assets) and [Batch operations](/en/guide/batch).
 
-**System Settings → Users and permissions** provides administrator, read-only and project-member roles. The existing `admin` account cannot be locked out or deleted. See [Notifications and users](/en/guide/access).
+**System Settings → Users and permissions** provides administrator, read-only and project-member roles. The existing `admin` account cannot be locked out or deleted. See [Notifications and users](/en/guide/access). An official MCP interface lets an AI client perform the same operator actions under that RBAC, including dispatching official scanner nodes. See [MCP interface](/en/guide/mcp).
 
 ## Interface at a glance
 
